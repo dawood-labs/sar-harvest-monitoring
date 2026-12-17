@@ -101,6 +101,14 @@ All scripts are in `src/`. Run them from the project folder. `<area>` is a name 
 | | `sar_composite.py` | SAR colour composites (last 3 passes as RGB) for visual checks. |
 | | `inspect_pixel.py`, `inspect_points.py` | Show the evidence at one place. |
 | | `area_report_figures.py` | Overview figures of a whole-area run. |
+| Radar drop detector (season 2026-27) | `sar_drop_detector.py` | Harvest = a sustained VH drop per track against the pixel's own earlier passes (drift removed, noise from stable cane), tracks merged in date order; optional 0.5 ac sieve. No training labels needed. |
+| | `merge_zones.py` | Joins the maps of several track pairs ("zones") into one map, per field. |
+| | `plan_coverage.py` | Before a download: which radar tracks and clear optical days cover each field polygon. |
+| Optical side check | `colour_model.py`, `optical_change.py`, `optical_zone_check.py` | Colour / change models per Sentinel-2 image, taught by pixels where radar is sure; block scores of the radar map. |
+| | `cloudmask_ref.py` | Local copy of the team's Sentinel-2 cloud + shadow mask. |
+| Field outputs | `straight_cut_fields.py` | Splits a field with two classes by a straight line along the field direction (no pixel staircases). |
+| | `raster_to_parquet.py` | Polygonizes an 81 / 82 raster into GeoParquet (area in acres, 3 dp). |
+| Review pictures | `pixel_table.py`, `ask_field_chip.py`, `ask_field_picture.py` | Pixel tables and one-field pictures (optical images + radar curve) for yes / no questions. |
 | Helpers | `resources.py` | Decides workers and chunk sizes from the machine's cores and memory. |
 
 There are no automated tests in this repository.
